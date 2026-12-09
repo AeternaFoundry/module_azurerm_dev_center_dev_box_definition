@@ -8,5 +8,15 @@ resource "azurerm_dev_center_dev_box_definition" "dev_center_dev_box_definitions
   sku_name                  = each.value.sku_name
   hibernate_support_enabled = each.value.hibernate_support_enabled
   tags                      = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
